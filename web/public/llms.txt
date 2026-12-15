@@ -1,0 +1,29 @@
+# PrismTW
+
+> 台股盤後數據查詢與分析工作台，收錄 1,900+ 檔臺灣上市櫃普通股與 370+ 檔上市櫃 ETF，每日交易日 18:15 更新。資料來源為臺灣證券交易所、櫃買中心與集保結算所公開盤後資料（OGDL 1.0）。
+
+## 核心功能頁面
+- [首頁](https://prismtwstock.com/): 台股盤後導覽與全市場概況
+- [市場總覽](https://prismtwstock.com/market/): 加權指數、上市櫃漲跌家數、站上月線比例、台股情緒指標與產業成交排行
+- [資金流向與籌碼日報](https://prismtwstock.com/flow/): 外資、投信、自營商買賣超排行、產業分光流向圖與 10 日板塊熱力矩陣
+- [ETF 專區](https://prismtwstock.com/etf/): 370+ 檔台股與債券 ETF 分類排行、受益人數、定期定額戶數、三檔對比與存股試算
+- [族群關聯圖譜](https://prismtwstock.com/graph/): 同產業、價格連動、籌碼共現與先後連動互動圖譜與結構相似標的
+- [多因子篩選器](https://prismtwstock.com/screener/): 本益比、殖利率、營收年增、均線位階、法人連買與集保大戶多條件篩選
+- [進階研究](https://prismtwstock.com/research/): 多股 6 維百分位對照、關聯漂移追蹤、集保大戶週變化與自訂條件統計
+- [台股交流論壇](https://prismtwstock.com/forum/): 盤後觀察、籌碼筆記與 ETF 配置討論區
+- [使用教學](https://prismtwstock.com/guide/): 收盤後看盤流程與常見籌碼、技術指標白話說明
+
+## 熱門標的範例頁
+- [台積電 2330](https://prismtwstock.com/stock/2330/): 股價、日 K 線、三大法人買賣超、本益比、殖利率與集保大戶
+- [鴻海 2317](https://prismtwstock.com/stock/2317/): 股價、日 K 線、三大法人買賣超與 6 維百分位
+- [聯發科 2454](https://prismtwstock.com/stock/2454/): 股價、日 K 線、三大法人買賣超與 6 維百分位
+- [元大台灣50 0050](https://prismtwstock.com/etf/0050/): ETF 收盤價、基金規模、集保受益人數與定期定額排行
+- [元大高股息 0056](https://prismtwstock.com/etf/0056/): ETF 收盤價、配息預告、受益人數與規模
+- [國泰永續高股息 00878](https://prismtwstock.com/etf/00878/): ETF 收盤價、受益人數與定期定額統計
+
+## 網站資訊與授權
+- [關於 PrismTW](https://prismtwstock.com/about/): 個人開發專案介紹與聯絡方式（contact@prismtwstock.com）
+- [資料來源與授權說明](https://prismtwstock.com/legal/): TWSE、TPEx、TDCC 公開資料清單與 OGDL 1.0 顯名聲明
+- [免責聲明](https://prismtwstock.com/disclaimer/): 服務定位與非投資建議說明
+- [隱私權政策](https://prismtwstock.com/privacy/): 資料使用與第三方 Cookie 聲明
+- [Sitemap](https://prismtwstock.com/sitemap.xml): 全站 2,330+ 頁面索引

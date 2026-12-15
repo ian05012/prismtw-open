@@ -1,0 +1,970 @@
+@import "tailwindcss";
+
+/* ============================================================================
+   PrismTW — Lite Koyfin Institutional OKLCH Design Token System
+   - 3-Tier Light Surface Depth: #F1F5F9 Canvas → #FFFFFF Floating Card → #F8FAFC Header
+   - Original restrained Deep Navy accent (#1E3A8A) + crisp pure-text Taiwan Red/Green
+   - Zero number pills/badges, zero glowing shadows, crisp tabular-nums discipline
+   ============================================================================ */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* ── 3-Tier Light Monochrome Surface Hierarchy ── */
+  --bg-landing: oklch(100% 0 0);              /* #FFFFFF Landing hero */
+  --bg-canvas: oklch(95.8% 0.0085 248.0);     /* #F1F5F9 Soft Slate-100 canvas (eliminates white glare) */
+  --bg-panel: oklch(100% 0 0);                /* #FFFFFF Pure white floating cards */
+  --bg-subtle: oklch(98.42% 0.0034 247.9);    /* #F8FAFC Table headers (<thead>) & toolbars */
+  --bg-hover: oklch(95.6% 0.009 248.0);       /* #EFF4F9 Row hover highlight */
+  --border-line: oklch(91.5% 0.013 255.0);    /* #E2E8F0 Crisp cool-gray hairline */
+  --border-strong: oklch(85.2% 0.019 253.0);  /* #CBD5E1 Elevated control hairline */
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.045), 0 4px 12px -4px rgba(15, 23, 42, 0.03);
+
+  /* Ink (APCA Lc vs #FFFFFF: +104.6 / +86.3 / +73.0 / +50.2) */
+  --ink-primary: oklch(20.77% 0.0398 265.8);  /* #0F172A */
+  --ink-secondary: oklch(44.55% 0.0374 257.3);
+  --ink-muted: oklch(55.44% 0.0407 257.4);
+  --ink-faint: oklch(71.07% 0.0351 256.8);
+
+  /* Original Restrained Deep Navy Accent (#1E3A8A, APCA +93.6) */
+  --accent: oklch(37.91% 0.1378 265.5);
+  --accent-hover: oklch(32.54% 0.1150 265.4);
+  --accent-ink: oklch(37.91% 0.1378 265.5);
+  --accent-soft: oklch(96.2% 0.012 260);
+  --accent-border: oklch(85.0% 0.032 262);
+  --accent-on: oklch(100% 0 0);
+
+  /* High-Contrast Pure-Text Taiwan Red-Up (rose-600) / Green-Down (emerald-600) */
+  --pos-ink: oklch(56.5% 0.215 16.5);         /* #E11D48 crisp rose-600 */
+  --pos-bg: oklch(97.2% 0.012 22);
+  --neg-ink: oklch(55.0% 0.140 162.0);        /* #059669 crisp emerald-600 */
+  --neg-bg: oklch(97.0% 0.010 165);
+  --warn-ink: oklch(53.0% 0.114 63.0);
+  --warn-bg: oklch(97.8% 0.016 78);
+  --warn-border: oklch(88.0% 0.045 76);
+
+  /* Original Muted Graph Dimension Palette */
+  --edge-idle: oklch(84.0% 0.014 255);
+  --dim-ind: oklch(54.0% 0.080 234.0);
+  --dim-corr: oklch(52.0% 0.090 268.0);
+  --dim-chip: oklch(54.0% 0.080 166.0);
+  --dim-ll: oklch(56.0% 0.095 66.0);
+  --dim-twin: oklch(52.0% 0.085 342.0);
+
+  /* Scrollbar */
+  --scrollbar-thumb: oklch(76.0% 0.018 256);
+  --scrollbar-track: oklch(95.8% 0.0085 248.0);
+
+  /* Geometry & Motion */
+  --radius-sm: 4px;
+  --dur-micro: 120ms;
+  --dur-fast: 160ms;
+  --dur-med: 220ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Carbon Terminal Surfaces */
+  --bg-landing: oklch(16.18% 0.0080 248.3);
+  --bg-canvas: oklch(16.18% 0.0080 248.3);
+  --bg-panel: oklch(20.60% 0.0229 268.9);
+  --bg-subtle: oklch(23.2% 0.022 269.0);
+  --bg-hover: oklch(25.30% 0.0217 269.2);
+  --border-line: oklch(30.19% 0.0207 269.4);
+  --border-strong: oklch(37.25% 0.0287 268.9);
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.28), 0 4px 12px -4px rgba(0, 0, 0, 0.22);
+
+  /* Ink */
+  --ink-primary: oklch(96.83% 0.0069 247.9);
+  --ink-secondary: oklch(86.90% 0.0198 252.9);
+  --ink-muted: oklch(76.50% 0.0240 256.0);
+  --ink-faint: oklch(55.44% 0.0407 257.4);
+
+  /* Original Dark Mode Accent */
+  --accent: oklch(62.31% 0.1880 259.8);
+  --accent-hover: oklch(71.37% 0.1434 254.6);
+  --accent-ink: oklch(77.00% 0.1100 254.0);
+  --accent-soft: oklch(25.5% 0.036 262);
+  --accent-border: oklch(38.0% 0.075 260);
+  --accent-on: oklch(16.18% 0.0080 248.3);
+
+  /* High-Contrast Pure-Text Taiwan Red-Up / Green-Down (Dark Mode) */
+  --pos-ink: oklch(73.5% 0.165 15.0);         /* #FB7185 */
+  --pos-bg: oklch(26.5% 0.036 20);
+  --neg-ink: oklch(77.5% 0.145 162.0);        /* #34D399 */
+  --neg-bg: oklch(25.8% 0.032 166);
+  --warn-ink: oklch(78.0% 0.105 72.0);
+  --warn-bg: oklch(26.5% 0.030 72);
+  --warn-border: oklch(40.0% 0.055 72);
+
+  /* Original Muted Graph Dimension Palette */
+  --edge-idle: oklch(38.0% 0.024 268);
+  --dim-ind: oklch(72.0% 0.085 232.0);
+  --dim-corr: oklch(71.0% 0.095 268.0);
+  --dim-chip: oklch(73.0% 0.085 168.0);
+  --dim-ll: oklch(74.0% 0.095 68.0);
+  --dim-twin: oklch(71.0% 0.090 342.0);
+
+  /* Scrollbar */
+  --scrollbar-thumb: oklch(42.0% 0.024 265);
+  --scrollbar-track: oklch(16.18% 0.0080 248.3);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: "Plus Jakarta Sans", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 13.5px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+/* 等寬對齊數字紀律 */
+.font-mono,
+.tabular-nums,
+.num-cell {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.num-cell {
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* 純白浮起卡片（極細冷灰邊框 + 柔和微陰影，在 #F1F5F9 底色上自然浮起） */
+.panel {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-card);
+}
+
+.panel-subtle {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-sm);
+}
+
+/* 表頭統一極淺冷灰層級（#F8FAFC） */
+.panel table thead {
+  background-color: var(--bg-subtle);
+}
+
+/* 超薄模組標題列 (36px，次級淺灰區隔) */
+.module-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 36px;
+  padding: 0 0.875rem;
+  border-bottom: 1px solid var(--border-line);
+  background-color: var(--bg-subtle);
+}
+
+/* 低調中性灰靜態 Skeleton（無浮誇旋轉或刺眼閃爍） */
+.skeleton-bar {
+  display: inline-block;
+  border-radius: 2px;
+  background-color: var(--bg-hover);
+}
+
+.hairline-b {
+  border-bottom: 1px solid var(--border-line);
+}
+
+.hairline-t {
+  border-top: 1px solid var(--border-line);
+}
+
+.hairline-r {
+  border-right: 1px solid var(--border-line);
+}
+
+.hairline-l {
+  border-left: 1px solid var(--border-line);
+}
+
+/* 現代視口安全高度 */
+.h-dvh-safe {
+  height: 100vh;
+  height: 100dvh;
+}
+
+.min-h-dvh-safe {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* 標準 CSS 捲軸屬性 ＋ 舊版 WebKit 漸進回退 */
+html,
+.scroller {
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  scrollbar-width: thin;
+}
+
+@supports not (scrollbar-color: auto) {
+  html,
+  .scroller {
+    scrollbar-width: auto;
+  }
+
+  html::-webkit-scrollbar,
+  .scroller::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  html::-webkit-scrollbar-track,
+  .scroller::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  html::-webkit-scrollbar-thumb,
+  .scroller::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 3px;
+  }
+}
+
+/* ============================================================================
+   Native Top-Layer Dialog, Anchored Popover, Container Queries & Deferral
+   ============================================================================ */
+
+/* 原生 Top-Layer <dialog> 平滑進退場（@starting-style + allow-discrete + overlay） */
+dialog.native-dialog {
+  margin: auto;
+  padding: 0;
+  color: var(--ink-primary);
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  max-width: min(28rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 180ms;
+  transition-timing-function: var(--ease-out);
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.native-dialog {
+    transform: translateY(6px) scale(0.97);
+  }
+}
+
+dialog.native-dialog[open] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.native-dialog[open] {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@starting-style {
+  dialog.native-dialog[open] {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @starting-style {
+    dialog.native-dialog[open] {
+      transform: translateY(6px) scale(0.97);
+    }
+  }
+}
+
+dialog.native-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.native-dialog::backdrop {
+  background-color: rgba(11, 14, 17, 0);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  transition-property: background-color, display, overlay;
+  transition-duration: 180ms;
+  transition-timing-function: var(--ease-out);
+  transition-behavior: allow-discrete;
+}
+
+dialog.native-dialog[open]::backdrop {
+  background-color: rgba(11, 14, 17, 0.48);
+}
+
+@starting-style {
+  dialog.native-dialog[open]::backdrop {
+    background-color: rgba(11, 14, 17, 0);
+  }
+}
+
+/* 原生 Top-Layer [popover] 平滑向下滑出＋反向收合過渡（帶明確接地陰影，不與背景黏在一起） */
+[popover].anchored-popover {
+  padding: 0;
+  color: var(--ink-primary);
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  box-shadow:
+    0 14px 32px -8px rgba(15, 23, 42, 0.22),
+    0 2px 8px -2px rgba(15, 23, 42, 0.1);
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 160ms;
+  transition-timing-function: var(--ease-out);
+  transition-behavior: allow-discrete;
+}
+
+[data-theme="dark"] [popover].anchored-popover {
+  box-shadow:
+    0 18px 38px -8px rgba(0, 0, 0, 0.72),
+    0 2px 10px -2px rgba(0, 0, 0, 0.45);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [popover].anchored-popover {
+    transform: translateY(-6px) scale(0.98);
+  }
+}
+
+[popover].anchored-popover:popover-open {
+  overscroll-behavior: contain;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [popover].anchored-popover:popover-open {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@starting-style {
+  [popover].anchored-popover:popover-open {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @starting-style {
+    [popover].anchored-popover:popover-open {
+      transform: translateY(-6px) scale(0.98);
+    }
+  }
+}
+
+@supports (position-area: block-end) {
+  [popover].anchored-popover {
+    inset: auto;
+    margin: 0;
+    margin-block-start: 6px;
+    position-area: block-end span-inline-start;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  }
+
+  [popover].anchored-popover-start {
+    position-area: block-end span-inline-end;
+  }
+
+  [popover].atr-anchored-popover {
+    position-anchor: --atr-active-anchor;
+  }
+}
+
+@supports not (position-area: block-end) {
+  [popover].anchored-popover {
+    position: fixed;
+    inset: auto 1rem 1rem 1rem;
+    width: auto;
+    max-width: 42rem;
+    margin: 0 auto;
+  }
+}
+
+/* CSS Container Queries */
+.cq-panel {
+  container-type: inline-size;
+}
+
+.cq-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@container (min-width: 640px) {
+  .cq-metrics-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.cq-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+@container (min-width: 520px) {
+  .cq-kpi-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.cq-inspector-stats {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+@container (min-width: 240px) {
+  .cq-inspector-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* 僅限首屏以下區塊延遲渲染 */
+.deferred-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 420px;
+}
+
+.deferred-section-sm {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 260px;
+}
+
+/* Emil Kowalski 精密阻尼微動態系統（明確物理回饋・高阻尼減速・零廉價彈跳） */
+.transition-rail {
+  transition: width 200ms var(--ease-out);
+}
+
+.transition-drawer {
+  transition: transform 210ms var(--ease-out), opacity 180ms var(--ease-out);
+}
+
+.transition-sliding-indicator {
+  transition: transform 200ms var(--ease-out), width 200ms var(--ease-out);
+}
+
+/* 1. 主要按鈕與功能按鈕：Hover 肉眼明確上浮 -2px + 放大 1.03 + 柔和落地影；Active 明確下壓 0.96 */
+.btn-tactile {
+  transition:
+    transform 180ms var(--ease-out),
+    background-color 160ms var(--ease-out),
+    border-color 160ms var(--ease-out),
+    color 160ms var(--ease-out),
+    box-shadow 180ms var(--ease-out),
+    opacity 160ms var(--ease-out);
+  will-change: transform;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .btn-tactile:hover:not(:disabled) {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 6px 14px -6px rgba(15, 23, 42, 0.24);
+  }
+
+  [data-theme="dark"] .btn-tactile:hover:not(:disabled) {
+    box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.65);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn-tactile:active:not(:disabled) {
+    transform: translateY(0) scale(0.96);
+    box-shadow: none;
+  }
+}
+
+/* 次要細框按鈕：Hover 切換底色與邊框並上浮 */
+.btn-outline-tactile {
+  transition:
+    transform 180ms var(--ease-out),
+    background-color 160ms var(--ease-out),
+    border-color 160ms var(--ease-out),
+    color 160ms var(--ease-out),
+    box-shadow 180ms var(--ease-out);
+  will-change: transform;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .btn-outline-tactile:hover:not(:disabled) {
+    background-color: var(--bg-hover) !important;
+    border-color: var(--ink-muted) !important;
+    color: var(--ink-primary) !important;
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 5px 12px -6px rgba(15, 23, 42, 0.16);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn-outline-tactile:active:not(:disabled) {
+    transform: translateY(0) scale(0.96);
+    box-shadow: none;
+  }
+}
+
+/* 2. Icon 按鈕：Hover 明確浮出圓角底色方塊 + SVG 放大 1.12（可搭 spin 微旋轉） */
+.btn-icon-soft {
+  transition:
+    background-color 160ms var(--ease-out),
+    border-color 160ms var(--ease-out),
+    color 160ms var(--ease-out),
+    transform 160ms var(--ease-out);
+}
+
+.btn-icon-soft svg {
+  transition: transform 180ms var(--ease-out);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .btn-icon-soft:hover:not(:disabled) {
+    background-color: var(--bg-hover) !important;
+    color: var(--ink-primary) !important;
+  }
+
+  .btn-icon-soft:hover:not(:disabled) svg {
+    transform: scale(1.14);
+  }
+
+  .btn-icon-spin:hover:not(:disabled) svg {
+    transform: scale(1.14) rotate(18deg);
+  }
+
+  .btn-icon-close:hover:not(:disabled) svg {
+    transform: scale(1.14) rotate(90deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn-icon-soft:active:not(:disabled) {
+    transform: scale(0.92);
+  }
+}
+
+/* 3. 帶箭頭文字連結：Hover 時箭頭平滑右推 5px 並切換強調色 */
+.arrow-link {
+  transition: color 160ms var(--ease-out);
+}
+
+.arrow-link .arrow-icon {
+  display: inline-block;
+  transition: transform 180ms var(--ease-out);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .arrow-link:not(.btn-tactile):hover {
+    color: var(--accent-ink) !important;
+  }
+
+  .arrow-link:hover .arrow-icon {
+    transform: translateX(5px);
+  }
+}
+
+/* 4. 分頁按鈕與篩選小按鈕（Chip）觸感（底線分頁不加背景底色，改由滑動底線指示） */
+.btn-tab-item {
+  transition: color 150ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .btn-tab-item:hover:not([aria-selected="true"]) {
+    color: var(--ink-primary) !important;
+  }
+}
+
+/* 手繪極簡線稿真透明 PNG：日間為深炭墨線、夜間反相為純白線條（完全零白底、縮放亦不破圖） */
+.sketch-art {
+  user-select: none;
+  pointer-events: none;
+}
+
+[data-theme="dark"] .sketch-art {
+  filter: invert(1) brightness(1.1);
+}
+
+/* 原生 select 垂直置中修正（解決 Windows Chrome 文字偏上未置中問題） */
+select.select-aligned {
+  height: 36px;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 10px;
+  padding-right: 26px;
+  line-height: 34px;
+  vertical-align: middle;
+}
+
+.chip-tactile {
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 150ms var(--ease-out),
+    border-color 150ms var(--ease-out),
+    color 150ms var(--ease-out);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .chip-tactile:hover:not(:disabled) {
+    transform: translateY(-1px) scale(1.025);
+    border-color: var(--ink-muted) !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chip-tactile:active:not(:disabled) {
+    transform: translateY(0) scale(0.96);
+  }
+}
+
+/* 5. 活表格列與可點擊卡片：140ms 底色過渡 + 左側 2px 品牌深海軍藍提示線 */
+.living-row {
+  transition:
+    background-color 140ms var(--ease-out),
+    box-shadow 140ms var(--ease-out),
+    color 140ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .living-row:hover {
+    background-color: var(--bg-hover) !important;
+    box-shadow: inset 2px 0 0 var(--accent);
+  }
+}
+
+.living-row[data-selected="true"] {
+  background-color: var(--accent-soft) !important;
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+
+.interactive-card {
+  transition:
+    background-color 150ms var(--ease-out),
+    border-color 150ms var(--ease-out),
+    box-shadow 150ms var(--ease-out),
+    transform 160ms var(--ease-out);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .interactive-card:hover {
+    background-color: var(--bg-hover) !important;
+    border-color: var(--border-strong) !important;
+    box-shadow: inset 2px 0 0 var(--accent);
+  }
+}
+
+/* 6. useAnimatedMount 統一進退場動畫（雙幀保證有進有出，絕不瞬間蹦出或消失） */
+.anim-dropdown {
+  transform-origin: top center;
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 180ms var(--ease-out);
+  will-change: opacity, transform;
+}
+
+.anim-dropdown[data-phase="enter"] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.anim-dropdown[data-phase="exit"] {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-8px) scale(0.96);
+}
+
+.anim-backdrop {
+  transition: opacity 190ms var(--ease-out);
+  will-change: opacity;
+}
+
+.anim-backdrop[data-phase="enter"] {
+  opacity: 1;
+}
+
+.anim-backdrop[data-phase="exit"] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.anim-drawer-right {
+  transition:
+    transform 210ms var(--ease-out),
+    opacity 180ms var(--ease-out);
+  will-change: transform, opacity;
+}
+
+.anim-drawer-right[data-phase="enter"] {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.anim-drawer-right[data-phase="exit"] {
+  transform: translateX(100%);
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.anim-sheet-bottom {
+  transition:
+    transform 210ms var(--ease-out),
+    opacity 180ms var(--ease-out);
+  will-change: transform, opacity;
+}
+
+.anim-sheet-bottom[data-phase="enter"] {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.anim-sheet-bottom[data-phase="exit"] {
+  transform: translateY(100%);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* 響應式抽屜：手機由底部滑上、桌機（>= 768px）由右側滑入 */
+.anim-responsive-drawer {
+  transition:
+    transform 210ms var(--ease-out),
+    opacity 180ms var(--ease-out);
+  will-change: transform, opacity;
+}
+
+.anim-responsive-drawer[data-phase="enter"] {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+.anim-responsive-drawer[data-phase="exit"] {
+  transform: translate3d(0, 100%, 0);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .anim-responsive-drawer[data-phase="exit"] {
+    transform: translate3d(100%, 0, 0);
+    opacity: 0.4;
+  }
+}
+
+.anim-modal {
+  transition:
+    opacity 190ms var(--ease-out),
+    transform 190ms var(--ease-out);
+  will-change: opacity, transform;
+}
+
+.anim-modal[data-phase="enter"] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.anim-modal[data-phase="exit"] {
+  opacity: 0;
+  transform: translateY(10px) scale(0.95);
+  pointer-events: none;
+}
+
+.anim-overlay {
+  transition:
+    opacity 190ms var(--ease-out),
+    transform 190ms var(--ease-out);
+  will-change: opacity, transform;
+}
+
+.anim-overlay[data-phase="enter"] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.anim-overlay[data-phase="exit"] {
+  opacity: 0;
+  transform: translateY(12px) scale(0.985);
+  pointer-events: none;
+}
+
+/* 7. 分頁切換內容 160ms 微幅上移淡入 */
+@keyframes prism-tab-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tab-panel-enter {
+    animation: prism-tab-reveal 160ms var(--ease-out) both;
+  }
+
+  .stage-enter {
+    animation: prism-tab-reveal 220ms var(--ease-out) both;
+  }
+}
+
+/* Scroll-Driven 工作台預覽視窗捲動展開（支援原生 animation-timeline: view()） */
+@keyframes prism-window-reveal {
+  from {
+    transform: translateY(16px) scale(0.96);
+    opacity: 0.9;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-expand-window {
+      animation: prism-window-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 34%;
+    }
+  }
+}
+
+/* 模擬游標與點擊波紋（Landing Page 14:30 連續追查演出專用） */
+@keyframes prism-cursor-ripple {
+  0% {
+    transform: scale(0.35);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cursor-ripple {
+    animation: prism-cursor-ripple 650ms var(--ease-out) infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-tactile,
+  .btn-outline-tactile,
+  .btn-icon-soft,
+  .btn-icon-soft svg,
+  .arrow-link .arrow-icon,
+  .chip-tactile,
+  .anim-dropdown,
+  .anim-drawer-right,
+  .anim-sheet-bottom,
+  .anim-modal,
+  .anim-overlay,
+  .transition-sliding-indicator {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+:focus-visible:not([role="tab"]) {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* TipTap 論壇富文本編輯器與文章閱讀器共用排版 */
+.tiptap-content {
+  line-height: 1.75;
+  color: var(--ink-primary);
+}
+.tiptap-content > * + * {
+  margin-top: 0.65em;
+}
+.tiptap-content h2 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-top: 1.1em;
+  color: var(--ink-primary);
+}
+.tiptap-content h3 {
+  font-size: 0.98rem;
+  font-weight: 700;
+  margin-top: 0.9em;
+  color: var(--ink-primary);
+}
+.tiptap-content ul {
+  list-style: disc;
+  padding-left: 1.4rem;
+}
+.tiptap-content ol {
+  list-style: decimal;
+  padding-left: 1.4rem;
+}
+.tiptap-content blockquote {
+  border-left: 2px solid var(--accent);
+  padding-left: 0.85rem;
+  color: var(--ink-secondary);
+}
+.tiptap-content code {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.85em;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-line);
+  border-radius: 3px;
+  padding: 0.08rem 0.3rem;
+}
+.tiptap-content pre {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.82rem;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-line);
+  border-radius: 4px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.tiptap-content pre code {
+  background: none;
+  border: none;
+  padding: 0;
+}
+.tiptap-content hr {
+  border: none;
+  border-top: 1px solid var(--border-line);
+  margin: 1rem 0;
+}
+.tiptap-content a {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.tiptap-content p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: var(--ink-muted);
+  pointer-events: none;
+  height: 0;
+}

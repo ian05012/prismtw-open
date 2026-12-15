@@ -1,0 +1,24 @@
+# Node / Next.js
+node_modules/
+web/node_modules/
+web/.next/
+web/out/
+.next/
+out/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.parquet
+data/official_commercial/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log
